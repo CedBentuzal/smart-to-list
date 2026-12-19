@@ -6,7 +6,7 @@
 A simple to-do list app that works differently for two user types: the **Structured Planner** and the **Flexible Doer**.
 The "AI" is rules-based. The app gives suggestions, but the user always decides: every suggestion can be **accepted, modified, or rejected**, and the app never changes a task on its own.
 
-**Live demo:** `https://<your-username>.github.io/smart-todo-list/` _(after you turn on GitHub Pages, see below)_
+**Live demo:** https://cedbentuzal.github.io/smart-to-list/
 
 ---
 
@@ -106,7 +106,6 @@ smart-todo-list/
 ├── data/
 │   └── sampleTasks.js         demo tasks for testing
 ├── docs/
-│   ├── user-modeling.md       user modeling documentation
 │   └── testing-sheet.md       sheet for user testing
 └── README.md
 ```
