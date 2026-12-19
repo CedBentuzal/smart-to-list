@@ -4,7 +4,7 @@ Use **one sheet per tester**. Test **at least 1 Structured Planner and 1 Flexibl
 Before each new tester on the same device, click **Reset this user type's data** so the logs don't mix.
 
 **Tester:** ____________________  **Date / time:** ______________  **Device:** ☐ Laptop ☐ Phone
-**User type the tester chose:** ☐ 🗓️ Structured Planner ☐ 🌊 Flexible Doer
+**User type the tester chose:** ☐ Structured Planner ☐ Flexible Doer
 **Why they chose it (their words):** ________________________________________
 
 ---

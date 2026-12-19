@@ -1,4 +1,4 @@
-# ✅ Smart To-Do List: User Modeling Prototype
+# Smart To-Do List: User Modeling Prototype
 
 **CS412 User Modelling · Performance Innovative Task**
 **Group:** _(add group name and members)_
@@ -22,7 +22,7 @@ The "AI" is rules-based. The app gives suggestions, but the user always decides:
 
 **Smart feature: one Smart Suggestions panel that works differently per user type**
 
-|                          | 🗓️ Structured Planner                                       | 🌊 Flexible Doer                                                  |
+|                          | Structured Planner                                       | Flexible Doer                                                  |
 | ------------------------ | ------------------------------------------------------------ | ----------------------------------------------------------------- |
 | Panel name               | Your plan for today                                          | What fits right now                                               |
 | What it suggests         | The most urgent tasks (deadline + priority) that fit the work time you set | Tasks that fit your free time right now, ordered by time of day |
@@ -118,7 +118,7 @@ smart-todo-list/
 1. Copy one object in `js/models/userModels.js` and change its values.
 2. If it needs new suggestion rules, add one function in `js/services/recommender.js` and list it in `RULE_SETS`.
 
-The welcome screen, the switch at the top, the suggestions panel, and storage all pick it up by themselves.
+The welcome screen, the "User type" dropdown at the top, the suggestions panel, and storage all pick it up by themselves.
 
 ## Data
 

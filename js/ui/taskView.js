@@ -2,15 +2,17 @@
 
 import { dueText, formatDate, formatDateTime, todayKey } from '../utils/dates.js';
 
+const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
 export function renderTaskLists(pending, completed, handlers) {
-  fillList('pendingList', pending, handlers, 'No pending tasks. Add one above.');
-  fillList('completedList', completed, handlers, 'Nothing completed yet.');
+  fillList('pendingList', pending, handlers, 'No pending tasks.');
+  fillList('completedList', completed, handlers, 'No completed tasks yet.');
   document.getElementById('pendingCount').textContent = `(${pending.length})`;
   document.getElementById('completedCount').textContent = `(${completed.length})`;
 
   const total = pending.length + completed.length;
   const percent = total ? Math.round((completed.length / total) * 100) : 0;
-  document.getElementById('progressBar').style.width = `${percent}%`;
+  document.getElementById('progressBar').value = percent;
   document.getElementById('progressText').textContent =
     `${completed.length} of ${total} tasks done (${percent}%)`;
 }
@@ -31,8 +33,8 @@ function taskItem(task, { onToggle, onEdit, onDelete }) {
   li.innerHTML = `
     <input type="checkbox" ${task.done ? 'checked' : ''} aria-label="Mark as done">
     <div class="task-main">
-      <span class="task-title"></span>
-      <div class="badges">${badges(task)}</div>
+      <div class="task-title"></div>
+      <div class="meta">${meta(task)}</div>
     </div>
     <div class="task-actions">
       ${task.done ? '' : '<button class="btn small" data-act="edit">Edit</button>'}
@@ -46,22 +48,23 @@ function taskItem(task, { onToggle, onEdit, onDelete }) {
   return li;
 }
 
-function badges(task) {
-  const list = [];
+// One line of details under the title, for example: "Due tomorrow | High priority | 90 min"
+function meta(task) {
+  const parts = [];
   if (task.done) {
-    list.push(`<span class="badge">✔ Done ${formatDateTime(task.completedAt)}</span>`);
+    parts.push(`Done ${formatDateTime(task.completedAt)}`);
   } else {
     if (task.plan) {
-      const day = task.plan.date === todayKey() ? 'Today' : formatDate(task.plan.date);
-      const time = task.plan.minutes ? ` · ${task.plan.minutes} min` : '';
-      list.push(`<span class="badge plan">📌 Planned: ${day}${time}</span>`);
+      const day = task.plan.date === todayKey() ? 'today' : formatDate(task.plan.date);
+      const time = task.plan.minutes ? ` (${task.plan.minutes} min)` : '';
+      parts.push(`<span class="plan">Planned for ${day}${time}</span>`);
     }
     if (task.deadline) {
-      const late = dueText(task.deadline).startsWith('overdue');
-      list.push(`<span class="badge${late ? ' late' : ''}">⏰ ${dueText(task.deadline)}</span>`);
+      const due = capitalize(dueText(task.deadline));
+      parts.push(due.startsWith('Overdue') ? `<span class="late">${due}</span>` : due);
     }
   }
-  list.push(`<span class="badge p-${task.priority}">${task.priority}</span>`);
-  list.push(`<span class="badge">~${task.minutes} min</span>`);
-  return list.join('');
+  parts.push(`${capitalize(task.priority)} priority`);
+  parts.push(`${task.minutes} min`);
+  return parts.join(' | ');
 }

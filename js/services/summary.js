@@ -32,8 +32,8 @@ export function dailySummary({ tasks, activity }, dayKey = todayKey()) {
 
 function makeMessage(done, pending) {
   const tasksWord = (n) => `${n} task${n === 1 ? '' : 's'}`;
-  if (done === 0 && pending === 0) return 'No tasks yet. Add one to get started.';
-  if (done === 0) return 'No tasks finished on this day yet. One small task is a good start.';
-  if (pending === 0) return `Great job! You finished ${tasksWord(done)} and nothing is left.`;
-  return `Nice work! You finished ${tasksWord(done)}. ${tasksWord(pending)} still pending.`;
+  if (done === 0 && pending === 0) return 'No tasks yet.';
+  if (done === 0) return `No tasks completed on this day. ${tasksWord(pending)} pending.`;
+  if (pending === 0) return `You completed ${tasksWord(done)}. No pending tasks left.`;
+  return `You completed ${tasksWord(done)}. ${tasksWord(pending)} still pending.`;
 }

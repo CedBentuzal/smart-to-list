@@ -4,29 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart To-Do List</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>✅ Smart To-Do List</h1>
-    <div id="typeSwitch" class="type-switch"></div>
+    <h1>Smart To-Do List</h1>
+    <label id="typeSwitchWrap" class="hidden">User type
+      <select id="typeSelect"></select>
+    </label>
   </header>
 
   <!-- First visit: the user picks the user type that fits them -->
   <section id="welcome" class="welcome hidden">
-    <h2>Which one sounds like you?</h2>
-    <p class="muted">Pick the style that fits how you manage tasks. You can switch any time at the top.</p>
+    <h2>Choose your user type</h2>
+    <p class="muted">Pick the one that sounds like you. You can change it later at the top of the page.</p>
     <div id="typeCards" class="type-cards"></div>
   </section>
 
   <main id="main" class="hidden">
     <p id="typeBanner" class="type-banner"></p>
 
-    <!-- Smart Suggestions (changes with the user model) -->
-    <section class="card suggest-card">
+    <!-- Suggestions (change with the user model) -->
+    <section class="card">
       <div class="card-head">
-        <h2 id="panelTitle">💡 Smart Suggestions</h2>
+        <h2 id="panelTitle">Suggestions</h2>
         <label class="toggle"><input type="checkbox" id="showSuggestions"> Show suggestions</label>
       </div>
       <div id="suggestBody">
@@ -52,7 +54,7 @@
     <section class="card">
       <h2 id="formTitle">Add a task</h2>
       <form id="taskForm" class="task-form">
-        <input id="fTitle" placeholder="What do you need to do?" maxlength="120" required>
+        <input id="fTitle" placeholder="Task name" maxlength="120" required>
         <div class="row">
           <label>Deadline <input type="date" id="fDeadline"></label>
           <label>Priority
@@ -77,7 +79,7 @@
       <button class="tab" data-tab="completed">Completed <span id="completedCount"></span></button>
       <button class="tab" data-tab="summary">Daily Summary</button>
     </nav>
-    <div class="progress"><div id="progressBar"></div></div>
+    <progress id="progressBar" max="100" value="0"></progress>
     <p id="progressText" class="muted"></p>
 
     <section id="tab-pending" class="tab-panel">
@@ -90,7 +92,7 @@
       <div class="card">
         <div class="row">
           <label>Choose a day <input type="date" id="summaryDate"></label>
-          <button type="button" id="printSummary" class="btn">🖨 Print / Save as PDF</button>
+          <button type="button" id="printSummary" class="btn">Print / Save as PDF</button>
         </div>
         <div id="summaryBox"></div>
       </div>

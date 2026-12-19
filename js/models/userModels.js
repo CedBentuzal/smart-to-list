@@ -10,7 +10,6 @@ export const USER_MODELS = {
   planner: {
     id: 'planner',
     name: 'Structured Planner',
-    icon: '🗓️',
     short: 'Likes a clear plan, deadlines, and priorities.',
     traits: [
       'Plans the day ahead',
@@ -18,7 +17,7 @@ export const USER_MODELS = {
       'Wants a clear order of tasks',
     ],
     helpText:
-      'Suggestions plan your day: tasks are ranked by deadline and priority, and they must fit the work time you set.',
+      'Suggestions plan your day. Tasks are ranked by deadline and priority and must fit the work time you set.',
 
     sortBy: 'deadline',
     strategy: 'priority',
@@ -34,7 +33,6 @@ export const USER_MODELS = {
   flexible: {
     id: 'flexible',
     name: 'Flexible Doer',
-    icon: '🌊',
     short: 'Decides as they go, based on free time and energy.',
     traits: [
       'Works when free time comes up',

@@ -116,7 +116,7 @@ The same app behaves differently for each type because the screens and rules rea
 
 **Example with the same 8 sample tasks:** the Planner's plan starts with the overdue "Pay electric bill" and holds 3 tasks that take 115 of the 180 planned minutes. At night, the Flexible Doer instead sees three quick tasks under 30 minutes, starting with the 10-minute "Reply to group chat".
 
-Both types share the core features: add, edit, delete, complete, the pending and completed lists, and the daily summary. The accent color also changes (blue or teal), but only as a hint of the current mode.
+Both types share the core features: add, edit, delete, complete, the pending and completed lists, and the daily summary. The header always shows which user type is active.
 
 **Where this lives in the code**
 

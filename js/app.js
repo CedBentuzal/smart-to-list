@@ -28,25 +28,23 @@ function chooseUserType(typeId) {
   tasks.useProfile(model.id);
   panelMinutes = model.defaultMinutes;
 
-  document.body.dataset.type = model.id;
   $('welcome').classList.add('hidden');
   $('main').classList.remove('hidden');
-  $('typeBanner').innerHTML = `${model.icon} <b>${model.name}</b> mode. ${model.helpText}`;
+  $('typeBanner').textContent = `${model.name} mode. ${model.helpText}`;
   renderPanelControls(model, panelMinutes);
   cancelEdit();
   render();
 }
 
+// The "User type" dropdown at the top (hidden until a type is chosen)
 function renderTypeSwitch() {
-  const wrap = $('typeSwitch');
-  wrap.innerHTML = '';
-  Object.values(USER_MODELS).forEach((m) => {
-    const button = document.createElement('button');
-    button.className = model && model.id === m.id ? 'pill active' : 'pill';
-    button.textContent = `${m.icon} ${m.name}`;
-    button.onclick = () => chooseUserType(m.id);
-    wrap.appendChild(button);
-  });
+  const select = $('typeSelect');
+  if (select.options.length === 0) {
+    Object.values(USER_MODELS).forEach((m) => select.add(new Option(m.name, m.id)));
+    select.onchange = () => chooseUserType(select.value);
+  }
+  if (model) select.value = model.id;
+  $('typeSwitchWrap').classList.toggle('hidden', !model);
 }
 
 function renderWelcome() {
@@ -56,11 +54,10 @@ function renderWelcome() {
     const card = document.createElement('button');
     card.className = 'type-card';
     card.innerHTML = `
-      <span class="type-icon">${m.icon}</span>
       <h3>${m.name}</h3>
       <p>${m.short}</p>
       <ul>${m.traits.map((t) => `<li>${t}</li>`).join('')}</ul>
-      <span class="btn primary">This is me</span>`;
+      <span class="btn primary">Choose</span>`;
     card.onclick = () => chooseUserType(m.id);
     wrap.appendChild(card);
   });
