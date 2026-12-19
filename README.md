@@ -105,8 +105,6 @@ smart-todo-list/
 │       └── dates.js           small date helpers
 ├── data/
 │   └── sampleTasks.js         demo tasks for testing
-├── docs/
-│   └── testing-sheet.md       sheet for user testing
 └── README.md
 ```
 
@@ -123,7 +121,3 @@ The welcome screen, the "User type" dropdown at the top, the suggestions panel, 
 
 Everything is saved only in the browser (localStorage). Each user type has its own task list and activity log.
 **Reset this user type's data** (bottom of the page) clears the current user type's tasks, for example between testers.
-
-## Testing
-
-Use [`docs/testing-sheet.md`](docs/testing-sheet.md), one sheet per tester. Test at least one person for each user type.
