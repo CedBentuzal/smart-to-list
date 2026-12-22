@@ -1,7 +1,6 @@
 # Smart To-Do List: User Modeling Prototype
 
 **CS412 User Modelling · Performance Innovative Task**
-**Group:** _(add group name and members)_
 
 A simple to-do list app that works differently for two user types: the **Structured Planner** and the **Flexible Doer**.
 The "AI" is rules-based. The app gives suggestions, but the user always decides: every suggestion can be **accepted, modified, or rejected**, and the app never changes a task on its own.
